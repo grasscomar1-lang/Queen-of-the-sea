@@ -1,6 +1,6 @@
 {
- "name": "Repubbliche Marinare",
- "short_name": "Marinare",
+ "name": "Repubbliche e Imperi del Mar",
+ "short_name": "Imperi del Mar",
  "description": "Scontri navali dal XII al XVI secolo: 8 marine, 24 navi, 6 contro 6.",
  "start_url": "./index.html",
  "scope": "./",
@@ -18,13 +18,20 @@
    "src": "icon-192.png",
    "sizes": "192x192",
    "type": "image/png",
-   "purpose": "any maskable"
+   "purpose": "any"
   },
   {
    "src": "icon-512.png",
    "sizes": "512x512",
    "type": "image/png",
-   "purpose": "any maskable"
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
   }
- ]
+ ],
+ "id": "./index.html"
 }
