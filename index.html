@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Repubbliche e Imperi del Mar · XII–XVI secolo</title>
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b2533"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Navali"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b2533"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Imperi del Mar"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Navali"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
 <style>
 *{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:#0b2533;font-family:'Palatino Linotype',Palatino,Georgia,serif;overflow:hidden;touch-action:none}
@@ -801,8 +801,9 @@ function pvTick(){if(!pvS||$('m').style.display=='none')return;const w=pvc.clien
 
 let dip=null;const stand=matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone;
 if(stand)$('inst').style.display='none';
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e});
-$('inst').onclick=async e=>{e.stopPropagation();SFX.init();SFX.click();if(dip){dip.prompt();try{await dip.userChoice}catch(_){}dip=null}else{const h=$('ihelp');h.style.display=h.style.display=='block'?'none':'block';h.innerHTML='Per averla sulla schermata Home: apri il menu del browser (<b>⋮</b> su Android, <b>Condividi ⬆</b> su iPhone) e scegli <b>«Aggiungi a schermata Home»</b>.'}};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e});addEventListener('appinstalled',()=>{$('inst').style.display='none'});
+$('inst').onclick=async e=>{e.stopPropagation();SFX.init();SFX.click();if(dip){dip.prompt();try{await dip.userChoice}catch(_){}dip=null}else{const h=$('ihelp');h.style.display=h.style.display=='block'?'none':'block';const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1),an=/Android/.test(ua),sf=/Safari/.test(ua)&&!/Chrome|Chromium|Edg|OPR|Firefox/.test(ua);
+ h.innerHTML=ios?'<b>iPhone / iPad</b> (apri da <b>Safari</b>): tocca <b>Condividi ⬆</b> in basso, poi <b>«Aggiungi alla schermata Home»</b>.':an?'<b>Android</b> (da <b>Chrome</b>): tocca il menu <b>⋮</b> in alto a destra, poi <b>«Installa app»</b> (o «Aggiungi a schermata Home»).':sf?'<b>Mac / Safari</b>: menu <b>File → Aggiungi al Dock</b>.':'<b>PC</b> (Chrome o Edge): clicca l\'icona <b>Installa ⊕</b> a destra nella barra dell\'indirizzo, oppure menu <b>⋮ → Installa app</b>.'}};
 if('serviceWorker' in navigator&&location.protocol.indexOf('http')==0)navigator.serviceWorker.register('sw.js').catch(()=>{});
 $('mt').textContent=SFX.isOn()?'🔊':'🔇';
 function mmU(){$('mmu').textContent=SFX.isOn()?'🎵':'🔇'}mmU();$('mmu').onclick=e=>{e.stopPropagation();SFX.init();SFX.toggle();mmU();$('mt').textContent=SFX.isOn()?'🔊':'🔇'};
