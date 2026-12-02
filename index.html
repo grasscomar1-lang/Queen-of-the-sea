@@ -278,7 +278,7 @@ function fimg(i){return fimgs[i]||(fimgs[i]=flagCv(F[i],96,64).toDataURL())}
 function ddr(){const fi=+fs.value,si=+ss.value,f=F[fi];
  dd.f.innerHTML='<div class="ddb"><img src="'+fimg(fi)+'"><span>'+f[0]+'</span><i>▾</i></div><div class="ddl">'+F.map((q,i)=>'<div class="it'+(i==fi?' on':'')+'" data-i="'+i+'"><img src="'+fimg(i)+'"><span>'+q[0]+'</span></div>').join('')+'</div>';
  dd.s.innerHTML='<div class="ddb"><span>'+TN[si]+' – '+f[5][si][0]+'</span><i>▾</i></div><div class="ddl">'+f[5].map((q,i)=>{const u=UL(fi,i);return'<div class="it'+(i==si?' on':'')+(u?'':' lk')+'" data-i="'+i+'"'+(u?'':' style="opacity:.45"')+'><span>'+(u?'':'🔒 ')+TN[i]+' – '+q[0]+'</span><small>'+'Scafo '+q[5]+' · Cannoni '+q[8]+(u?'':' · 🔒 da sbloccare')+'</small></div>'}).join('')+'</div>'}
-const AMN=['Bucintoro','Pomella',"Sant'Andrea",'Vittoria','Sultana','Real','Dromone del Basileus','Al-Mubārak'],RW=[[0,-1,2],[4,-1,3],[5,-1,6]],UL=(fi,si)=>si==1||!!((PF.un||{})[fi]||[])[si];
+const AMN=['Bucintoro','San Giorgio','Alamanna','Vittoria','Sultana','Real','Dromone del Basileus','Al-Mubārak'],RW=[[0,-1,2],[4,-1,3],[5,-1,6]],UL=(fi,si)=>si==1||!!((PF.un||{})[fi]||[])[si];
 const DN=['Facile','Media','Difficile'],DD=['Nemici più deboli','Sfida equilibrata','Nemici più forti'];
 function ddd(){$('dd3').innerHTML='<div class="ddb dlk"><b>Difficoltà</b><svg viewBox="0 0 24 26" width="26" height="28"><rect x="3" y="11" width="18" height="13" rx="2.5" fill="#c9a24a" stroke="#5a3a10" stroke-width="1.6"/><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="#5a3a10" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="16.5" r="2" fill="#5a3a10"/><rect x="11.2" y="16.5" width="1.6" height="4.5" fill="#5a3a10"/></svg><small>'+DN[DIF]+'</small></div><div class="ddl">'+DN.map((n,i)=>'<div class="it'+(i==DIF?' on':'')+'" data-i="'+i+'"><span>'+n+'</span><small>'+DD[i]+'</small></div>').join('')+'</div>'}
 var PF={n:'',g:0,w:0,d:0,k:0,s:0,r:0,u:{},st:{},un:{},sd:{},c:0,bt:{},av:{}},MS={k:0,r:0,s:0};
@@ -468,7 +468,8 @@ function island(x,z,r,sd){const n=new THREE.Group(),gm=new THREE.PlaneGeometry(r
  n.position.set(x,0,z);sc.add(n);ISG.push(n)}
 IS.forEach(([x,z,r],i)=>island(x,z,r,i+1));
 const tex={};
-const ft={},st_={};function ftex(f){return ft[f[0]]||(ft[f[0]]=new THREE.CanvasTexture(flagCv(f,300,200)))}
+const ft={},st_={};let _cx=null;function crossTex(){if(_cx)return _cx;const c=document.createElement('canvas');c.width=300;c.height=186;const g=c.getContext('2d');g.fillStyle='#f6f2e6';g.fillRect(0,0,300,186);g.fillStyle='#c4161c';g.fillRect(125,14,50,158);g.fillRect(40,68,220,50);g.strokeStyle='#8a6a1a';g.lineWidth=6;g.strokeRect(3,3,294,180);return _cx=new THREE.CanvasTexture(c)}
+function ftex(f){return ft[f[0]]||(ft[f[0]]=new THREE.CanvasTexture(flagCv(f,300,200)))}
 function cogCv(){const c=document.createElement('canvas');c.width=210;c.height=250;const x=c.getContext('2d');for(let i=0;i<7;i++){x.fillStyle=i%2?'#7a4650':'#f2efe6';x.fillRect(i*30,0,31,250)}x.strokeStyle='#0003';x.lineWidth=2;for(let i=1;i<4;i++){x.beginPath();x.moveTo(0,i*62);x.lineTo(210,i*62);x.stroke()}return c}
 function sailCv(cr){const c=document.createElement('canvas');c.width=200;c.height=250;const x=c.getContext('2d');x.fillStyle='#efe6cf';x.fillRect(0,0,200,250);if(cr){x.fillStyle='#c8201e';x.fillRect(80,0,40,250);x.fillRect(0,95,200,40)}x.strokeStyle='#0004';x.lineWidth=3;for(let i=1;i<6;i++){x.beginPath();x.moveTo(0,i*42);x.lineTo(200,i*42);x.stroke()}return c}
 function stx(f){return st_[f[0]]||(st_[f[0]]=new THREE.CanvasTexture(f[0].includes('Amalfi')?cogCv():f[0].includes('Genova')||f[0].includes('Pisa')||f[0].includes('Aragona')?sailCv(f[0].includes('Genova')):flagCv(f,200,250)))}
@@ -532,7 +533,7 @@ function mkMesh(s){const[,L,Wd,M,Or,,,,G]=s.d,f=s.f,gr=new THREE.Group(),Hh=Wd*.
  add(-L*.1,Wd*.1,top+1,1,0);add(L*.1,-Wd*.1,top+1,1,0);
  if(K)galExtra(gr,L,Wd,Hh,top,f,K,s);
  const lt=new THREE.Mesh(new THREE.SphereGeometry(1.3,6,6),new THREE.MeshBasicMaterial({color:0xffd070}));lt.position.set(-L/2-1,top+Hh*.9+(L>50?Hh*.7:0),Wd*.3);gr.add(lt);
- if(s.d[9]==2){const gm=new THREE.MeshPhongMaterial({color:0xe8b830,shininess:90,flatShading:true}),cs=new THREE.Mesh(new THREE.BoxGeometry(L*.16,Hh*.9,Wd*.8),gm);cs.position.set(-L*.4,top+Hh*.45,0);gr.add(cs);for(const z of[-1,1]){const l2=new THREE.Mesh(new THREE.SphereGeometry(1.1,6,6),new THREE.MeshBasicMaterial({color:0xffd070}));l2.position.set(-L/2-.5,top+Hh*1.5,z*Wd*.32);gr.add(l2)}}
+ if(s.d[9]==2){const gm=new THREE.MeshPhongMaterial({color:0xe8b830,shininess:90,flatShading:true}),cs=new THREE.Mesh(new THREE.BoxGeometry(L*.16,Hh*.9,Wd*.8),gm);cs.position.set(-L*.4,top+Hh*.45,0);gr.add(cs);for(const z of[-1,1]){const l2=new THREE.Mesh(new THREE.SphereGeometry(1.1,6,6),new THREE.MeshBasicMaterial({color:0xffd070}));l2.position.set(-L/2-.5,top+Hh*1.5,z*Wd*.32);gr.add(l2)}if(s.d[0]=='Real'){const pl2=new THREE.Mesh(new THREE.CylinderGeometry(.4,.4,L*.3,6),mat(0x3a2410));pl2.position.set(L/2-1.5,top+L*.15,0);gr.add(pl2);const fw=L*.2,bf=new THREE.Mesh(new THREE.PlaneGeometry(fw,fw*.62,8,3),new THREE.MeshBasicMaterial({map:crossTex(),side:THREE.DoubleSide}));s.flags.push({m:bf,w:fw});bf.position.set(L/2-1.5-fw/2,top+L*.24,0);gr.add(bf)}}
  s.g=gr;sc.add(gr)}
 function goldMix(c){return new THREE.Color(c).lerp(new THREE.Color(0xe8b830),.45)}
 function masterGold(gr,L,Wd,Hh,top){const gm=new THREE.MeshPhongMaterial({color:0xe8b830,shininess:90,specular:0xfff2b0,flatShading:true});
