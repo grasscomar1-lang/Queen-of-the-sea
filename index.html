@@ -488,9 +488,9 @@ function sailCv(cr){const c=document.createElement('canvas');c.width=200;c.heigh
 function stx(f){return st_[f[0]]||(st_[f[0]]=new THREE.CanvasTexture(f[0].includes('Amalfi')?cogCv():f[0].includes('Genova')||f[0].includes('Pisa')||f[0].includes('Aragona')?sailCv(f[0].includes('Genova')):flagCv(f,200,250)))}
 function mkFlag(f,w,h,s){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h,8,3),new THREE.MeshBasicMaterial({map:ftex(f),side:THREE.DoubleSide}));s.flags.push({m,w});return m}
 const pgc={},pmat=new THREE.MeshPhongMaterial({vertexColors:true,flatShading:true});
-function personG(hex){if(pgc[hex])return pgc[hex];const parts=[[new THREE.CylinderGeometry(.55,.7,2.2,6).translate(0,1.1,0),new THREE.Color(hex)],[new THREE.SphereGeometry(.5,6,5).translate(0,2.6,0),new THREE.Color(0xf0a0a6)],[new THREE.SphereGeometry(.56,6,4,0,PI*2,0,PI/2).translate(0,2.75,0),new THREE.Color(0x4a2a14)]],P=[],N=[],C=[],I=[];let o=0;
+function personG(hex,hc){hc=hc||0x4a2a14;const key=hex+'_'+hc;if(pgc[key])return pgc[key];const parts=[[new THREE.CylinderGeometry(.55,.7,2.2,6).translate(0,1.1,0),new THREE.Color(hex)],[new THREE.SphereGeometry(.5,6,5).translate(0,2.6,0),new THREE.Color(0xf0a0a6)],[new THREE.SphereGeometry(.56,6,4,0,PI*2,0,PI/2).translate(0,2.75,0),new THREE.Color(hc)]],P=[],N=[],C=[],I=[];let o=0;
  for(const[g,cc]of parts){const p=g.attributes.position.array,n=g.attributes.normal.array;for(let i=0;i<p.length;i++){P.push(p[i]);N.push(n[i])}for(let i=0;i<p.length/3;i++)C.push(cc.r,cc.g,cc.b);for(const i of g.index.array)I.push(i+o);o+=p.length/3}
- const m=new THREE.BufferGeometry();m.setAttribute('position',new THREE.Float32BufferAttribute(P,3));m.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));m.setAttribute('color',new THREE.Float32BufferAttribute(C,3));m.setIndex(I);return pgc[hex]=m}
+ const m=new THREE.BufferGeometry();m.setAttribute('position',new THREE.Float32BufferAttribute(P,3));m.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));m.setAttribute('color',new THREE.Float32BufferAttribute(C,3));m.setIndex(I);return pgc[key]=m}
 function sailTex(f){if(tex[f[0]])return tex[f[0]];const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');
  x.fillStyle=f[1];x.fillRect(0,0,128,128);x.fillStyle=x.strokeStyle=f[2];const p=f[3];
  if(p==1)for(let i=0;i<128;i+=32)x.fillRect(0,i+8,128,16);
@@ -538,9 +538,9 @@ function mkMesh(s){const[,L,Wd,M,Or,,,,G]=s.d,f=s.f,gr=new THREE.Group(),Hh=Wd*.
   s.sails.push({p:pv,m:sm,w:sw,h:shh})}
  if(Or){const n=nO;for(let i=0;i<n;i++)for(const sd of[-1,1]){const o=new THREE.Group(),b=new THREE.Mesh(new THREE.BoxGeometry(.5,.4,L*(gal?.32:.26)),mat(gal?0x7a3a1a:0x3a2410));b.position.z=sd*L*(gal?.16:.13);o.add(b);o.position.set(L*.33-i*L*.62/n,top-1,sd*Wd/2);o.userData.sd=sd;{const tl=L*(gal?.32:.26)+L*(gal?.16:.13)-L*(gal?.16:.13)*0+0,td=L*(gal?.32:.26)*.5+L*(gal?.16:.13)*0+L*(gal?.16:.13);o.userData.ta=Math.min(.6,Math.asin(Math.min(.95,Math.max(.05,(top-1+.7)/td))))}gr.add(o);s.oars.push(o)}}
  {const sy=top+(L>50?Hh*.7:0),fw=L*.26,pole=new THREE.Mesh(new THREE.CylinderGeometry(.4,.4,L*.3,5),mat(0x3a2410)),sf=mkFlag(f,fw,L*.17,s);pole.position.set(-L/2+1,sy+L*.15,0);gr.add(pole);sf.position.set(-L/2+1-fw/2,sy+L*.22,0);gr.add(sf)}
- s.crew=[];const pg=[personG(f[1]),personG(f[2])],add=(a,b,y,sc_,r)=>{const m=new THREE.Mesh(pg[s.crew.length%2],pmat);m.position.set(a,y,b);m.scale.set(1.2,sc_*1.2,1.2);gr.add(m);s.crew.push({m,r,k:R()})};
+ s.crew=[];const HC=[0x4a2a14,0x1c1410,0xb8862e,0x7a3a1a],pg=[0,1].map(a=>HC.map(h=>personG(f[1+a],h))),pgh=[personG(f[1],0x8a8a8a),personG(f[2],0x8a8a8a)],add=(a,b,y,sc_,r,hm)=>{const n=s.crew.length,m=new THREE.Mesh(hm?pgh[n%2]:pg[n%2][(n*7+(n>>1))%4],pmat);m.position.set(a,y,b);m.scale.set(1.2,sc_*1.2,1.2);gr.add(m);s.crew.push({m,r,k:R()})};
  if(Or){const n=nO;for(let i=0;i<n;i++)for(const sd of[-1,1])add(L*.33-i*L*.62/n,sd*Wd*.28,top,.75,1)}
- for(let i=0;i<G/2;i++){const x=(G>2?i/(G/2-1)-.5:0)*L*.5;for(const sd of[-1,1])add(x,sd*Wd*.3,top,1,0)}
+ for(let i=0;i<G/2;i++){const x=(G>2?i/(G/2-1)-.5:0)*L*.5;for(const sd of[-1,1])add(x,sd*Wd*.3,top,1,0,1)}
  add(-L*.38,0,top+(L>50?Hh*.7:0),1,0);
  for(let i=0;i<4;i++)add(L*.3,(i%2?1:-1)*Wd*.15,top+(L>65?Hh*.5:0),1,0);
  add(-L*.1,Wd*.1,top+1,1,0);add(L*.1,-Wd*.1,top+1,1,0);
