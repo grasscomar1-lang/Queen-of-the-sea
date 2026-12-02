@@ -431,7 +431,7 @@ const TMt={},TFm={},tmat=c=>TMt[c]||(TMt[c]=new THREE.MeshPhongMaterial({color:c
 function mkTown(n,hf,r,sd,cx0,cz0,sp){
  const o=F[sp.o]||F[0],ca=parseInt(o[1].slice(1),16),cb=parseInt(o[2].slice(1),16),isl=sp.o==4||sp.o==7,byz=sp.o==6,
   g=new THREE.Group(),pt=(G,c,x,y,z,sx,sy,sz,ry)=>{const m=new THREE.Mesh(G,tmat(c));m.position.set(x,y,z);m.scale.set(sx,sy,sz);if(ry)m.rotation.y=ry;g.add(m);return m},
-  W=0xcdbf9f,Wd=0xb3a47f,ang0=Math.atan2(-cz0,-cx0),city=sp.k=='c',Rw=(city?30:13)*sp.s;
+  W=0xcdbf9f,Wd=0xb3a47f,ang0=Math.atan2(-cz0,-cx0),city=sp.k=='c',Rw=Math.min((city?46:16)*sp.s,r*.42);
  let d=r*.88,cx,cz;for(;d>r*.3;d-=r*.04){cx=Math.cos(ang0)*d;cz=Math.sin(ang0)*d;if(hf(cx,cz)>=7)break}
  let hb=3.5;for(let i=0;i<9;i++){const a=i*.785,hh=hf(cx+Math.cos(a)*(i?Rw:0),cz+Math.sin(a)*(i?Rw:0));if(hh>hb)hb=hh}hb+=.6;
  g.position.set(cx,hb,cz);
@@ -450,10 +450,11 @@ function mkTown(n,hf,r,sd,cx0,cz0,sp){
   pt(gBx,0x6b4a2a,Math.cos(ang0)*(Rw+11),.4,Math.sin(ang0)*(Rw+11),22,.8,4,-ang0);
   const placed=[[0,0,12]];church(Rw*.28,-Rw*.2,1);placed.push([Rw*.28,-Rw*.2,11]);if(Rw>25){church(-Rw*.3,Rw*.28,0);placed.push([-Rw*.3,Rw*.28,8])}
   tower(0,0,1.5,true);
-  for(let t=0,n=0;t<90&&n<Math.round(20*sp.s);t++){const a=R()*6.283,dd=Math.sqrt(R())*(Rw-7);const x=Math.cos(a)*dd,z=Math.sin(a)*dd;if(placed.some(q=>Math.hypot(q[0]-x,q[1]-z)<q[2]*.6+7))continue;if(Math.hypot(x-Math.cos(ang0)*Rw,z-Math.sin(ang0)*Rw)<10)continue;placed.push([x,z,7]);house(x,z);n++}}
+  for(let t=0,n=0;t<260&&n<Math.round(46*sp.s);t++){const a=R()*6.283,dd=Math.sqrt(R())*(Rw-7);const x=Math.cos(a)*dd,z=Math.sin(a)*dd;if(placed.some(q=>Math.hypot(q[0]-x,q[1]-z)<q[2]*.6+7))continue;if(Math.hypot(x-Math.cos(ang0)*Rw,z-Math.sin(ang0)*Rw)<10)continue;placed.push([x,z,7]);house(x,z);n++}}
  else{const h=Rw,V=[[-h,-h],[h,-h],[h,h],[-h,h]];for(let k=0;k<4;k++){const A=V[k],B=V[(k+1)%4];wall(A[0],A[1],B[0],B[1]);tower(A[0],A[1],1,true)}
   pt(gBx,0xbfb08e,0,5,0,9,10,9);pt(gBx,Wd,0,10.5,0,10.5,1.2,10.5);pt(gCn,ca,0,13.5,0,7,5,7);flag(0,15,0);house(h*.5,-h*.4);house(-h*.45,h*.45)}
- n.add(g)}
+ n.add(g);return[cx,cz,Rw+10]}
+const FTX={},ftx=k=>{if(FTX[k])return FTX[k];const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),P=[['#8fae45','#6f9335'],['#d6bb5c','#b8993f'],['#7a6a3a','#5e5028'],['#9bb85a','#7d9a45']][k];for(let i=0;i<8;i++){g.fillStyle=P[i%2];g.fillRect(0,i*8,64,8)}const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;return FTX[k]=new THREE.MeshPhongMaterial({map:t,flatShading:true})},fldG=new THREE.PlaneGeometry(1,1);
 function island(x,z,r,sd){const n=new THREE.Group(),gm=new THREE.PlaneGeometry(r*2.6,r*2.6,30,30);gm.rotateX(-PI/2);
  const p=gm.attributes.position,col=new Float32Array(p.count*3),pk=r*(.22+.05*(sd%3));
  const hf=(a,b)=>{const ang=Math.atan2(b,a),rim=1+.12*Math.sin(ang*3+sd)+.06*Math.sin(ang*7+sd*2),k=Math.max(0,1-Math.hypot(a,b)/(r*rim));return Math.pow(k,.9)*pk*(1+.3*Math.sin(a*.09+sd)*Math.cos(b*.11-sd))-6*(1-Math.min(1,k*4))};
@@ -465,7 +466,15 @@ function island(x,z,r,sd){const n=new THREE.Group(),gm=new THREE.PlaneGeometry(r
  for(let i=0;i<Math.min(22,6+r/12|0);i++){const a=R()*6.28,d=r*(.72+R()*.3),x=Math.cos(a)*d,z=Math.sin(a)*d,h=hf(x,z);if(h<-2)continue;const m=new THREE.Mesh(rockG,mat(R()<.5?0x7d7a70:0x645f55));m.position.set(x,Math.max(h,0)+.4,z);m.scale.set(.7+R()*1.3,.5+R()*.9,.7+R()*1.3);m.rotation.y=R()*6;n.add(m)}
  if(sd%2)for(let i=0;i<4;i++){const a=i*1.57+sd,d=r*.3,m=put(hsG,0xe3d3a8,Math.cos(a)*d,Math.sin(a)*d,1,2.5);if(m){const q=new THREE.Mesh(rfG,mat(0xa8442a));q.position.y=4;q.rotation.y=PI/4;m.add(q)}}
  const tw=put(new THREE.CylinderGeometry(3,4,22,8),0xcfc4a0,r*.1,-r*.1,1,10);if(tw){const q=new THREE.Mesh(new THREE.ConeGeometry(5,7,8),mat(0xa8442a));q.position.y=14;tw.add(q)}
- if(TW[sd])mkTown(n,hf,r,sd,x,z,TW[sd]);
+
+ const tp=TW[sd]?mkTown(n,hf,r,sd,x,z,TW[sd]):null,flat=(a,b,w)=>{const h=hf(a,b);if(h<3.2||h>pk*.55)return null;for(const[u,v]of[[w,w],[-w,w],[w,-w],[-w,-w]])if(Math.abs(hf(a+u,b+v)-h)>1.4)return null;return h},
+  occ=tp?[[tp[0],tp[1],tp[2]+8]]:[];
+ const free=(a,b,q)=>!occ.some(o=>Math.hypot(o[0]-a,o[1]-b)<o[2]+q);
+ let sites=0;for(let t=0;t<120&&sites<Math.min(6,2+(r/45|0));t++){const A=R()*6.283,D=r*(.12+.6*R()),a=Math.cos(A)*D,b=Math.sin(A)*D;if(flat(a,b,6)==null||!free(a,b,22))continue;sites++;occ.push([a,b,24]);
+  const nh=2+(R()*3|0);for(let i=0;i<nh;i++){const aa=R()*6.283,dd=4+R()*10,x1=a+Math.cos(aa)*dd,z1=b+Math.sin(aa)*dd,h=flat(x1,z1,3.5);if(h==null)continue;const sc2=.8+R()*.5,m=new THREE.Mesh(hsG,mat([0xe6d6aa,0xd9c08a,0xeadfc6,0xd2a77a][R()*4|0]));m.position.set(x1,h+2.5*sc2,z1);m.scale.setScalar(sc2);m.rotation.y=R()*3.14;n.add(m);const q=new THREE.Mesh(rfG,mat(R()<.5?0xa8442a:0xb5532f));q.position.set(x1,h+5*sc2+1,z1);q.scale.setScalar(sc2);q.rotation.y=m.rotation.y+PI/4;n.add(q)}
+  const nf=1+(R()*2|0);for(let i=0;i<nf;i++){const aa=R()*6.283,dd=16+R()*10,x1=a+Math.cos(aa)*dd,z1=b+Math.sin(aa)*dd,w=9+R()*7,h2=flat(x1,z1,w*.6);if(h2==null||!free(x1,z1,w*.5))continue;const m=new THREE.Mesh(fldG,ftx(R()*4|0));m.rotation.x=-PI/2;m.rotation.z=aa;m.scale.set(w*1.5,w,1);m.position.set(x1,h2+.35,z1);n.add(m);occ.push([x1,z1,w*.7])}
+  const ng=4+(R()*4|0),ga=R()*6.283,gx=a+Math.cos(ga)*(20+R()*8),gz=b+Math.sin(ga)*(20+R()*8);if(free(gx,gz,6))for(let i=0;i<ng;i++){const x1=gx+(R()-.5)*18,z1=gz+(R()-.5)*18;if(free(x1,z1,2))put(pineG,R()<.35?0x1f5a28:0x2d6a2a,x1,z1,.8+R()*.6,5)}}
+ for(let k=0;k<3;k++){const A=R()*6.283,D=r*(.2+.5*R()),gx=Math.cos(A)*D,gz=Math.sin(A)*D;if(!free(gx,gz,14))continue;for(let i=0;i<5+(R()*4|0);i++){const x1=gx+(R()-.5)*22,z1=gz+(R()-.5)*22;if(free(x1,z1,2))put(pineG,R()<.35?0x1f5a28:0x3a7a30,x1,z1,.7+R()*.6,5)}}
  n.position.set(x,0,z);sc.add(n);ISG.push(n)}
 IS.forEach(([x,z,r],i)=>island(x,z,r,i+1));
 const tex={};
