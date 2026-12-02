@@ -488,7 +488,7 @@ function sailCv(cr){const c=document.createElement('canvas');c.width=200;c.heigh
 function stx(f){return st_[f[0]]||(st_[f[0]]=new THREE.CanvasTexture(f[0].includes('Amalfi')?cogCv():f[0].includes('Genova')||f[0].includes('Pisa')||f[0].includes('Aragona')?sailCv(f[0].includes('Genova')):flagCv(f,200,250)))}
 function mkFlag(f,w,h,s){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h,8,3),new THREE.MeshBasicMaterial({map:ftex(f),side:THREE.DoubleSide}));s.flags.push({m,w});return m}
 const pgc={},pmat=new THREE.MeshPhongMaterial({vertexColors:true,flatShading:true});
-function personG(hex){if(pgc[hex])return pgc[hex];const parts=[[new THREE.CylinderGeometry(.55,.7,2.2,6).translate(0,1.1,0),new THREE.Color(hex)],[new THREE.SphereGeometry(.5,6,5).translate(0,2.6,0),new THREE.Color(0xe0b890)],[new THREE.SphereGeometry(.56,6,4,0,PI*2,0,PI/2).translate(0,2.75,0),new THREE.Color(0x8a8a8a)]],P=[],N=[],C=[],I=[];let o=0;
+function personG(hex){if(pgc[hex])return pgc[hex];const parts=[[new THREE.CylinderGeometry(.55,.7,2.2,6).translate(0,1.1,0),new THREE.Color(hex)],[new THREE.SphereGeometry(.5,6,5).translate(0,2.6,0),new THREE.Color(0xf0a0a6)],[new THREE.SphereGeometry(.56,6,4,0,PI*2,0,PI/2).translate(0,2.75,0),new THREE.Color(0x4a2a14)]],P=[],N=[],C=[],I=[];let o=0;
  for(const[g,cc]of parts){const p=g.attributes.position.array,n=g.attributes.normal.array;for(let i=0;i<p.length;i++){P.push(p[i]);N.push(n[i])}for(let i=0;i<p.length/3;i++)C.push(cc.r,cc.g,cc.b);for(const i of g.index.array)I.push(i+o);o+=p.length/3}
  const m=new THREE.BufferGeometry();m.setAttribute('position',new THREE.Float32BufferAttribute(P,3));m.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));m.setAttribute('color',new THREE.Float32BufferAttribute(C,3));m.setIndex(I);return pgc[hex]=m}
 function sailTex(f){if(tex[f[0]])return tex[f[0]];const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');
@@ -536,7 +536,7 @@ function mkMesh(s){const[,L,Wd,M,Or,,,,G]=s.d,f=s.f,gr=new THREE.Group(),Hh=Wd*.
   gr.add(new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute(pts,3)),new THREE.LineBasicMaterial({color:0x2a1a0c})));
   const fl=mkFlag(f,12,8,s);fl.position.set(x-6,top+mh+4,0);gr.add(fl);
   s.sails.push({p:pv,m:sm,w:sw,h:shh})}
- if(Or){const n=nO;for(let i=0;i<n;i++)for(const sd of[-1,1]){const o=new THREE.Group(),b=new THREE.Mesh(new THREE.BoxGeometry(.5,.4,L*(gal?.32:.26)),mat(gal?0x7a3a1a:0x3a2410));b.position.z=sd*L*(gal?.16:.13);o.add(b);o.position.set(L*.33-i*L*.62/n,top-1,sd*Wd/2);o.userData.sd=sd;gr.add(o);s.oars.push(o)}}
+ if(Or){const n=nO;for(let i=0;i<n;i++)for(const sd of[-1,1]){const o=new THREE.Group(),b=new THREE.Mesh(new THREE.BoxGeometry(.5,.4,L*(gal?.32:.26)),mat(gal?0x7a3a1a:0x3a2410));b.position.z=sd*L*(gal?.16:.13);o.add(b);o.position.set(L*.33-i*L*.62/n,top-1,sd*Wd/2);o.userData.sd=sd;{const tl=L*(gal?.32:.26)+L*(gal?.16:.13)-L*(gal?.16:.13)*0+0,td=L*(gal?.32:.26)*.5+L*(gal?.16:.13)*0+L*(gal?.16:.13);o.userData.ta=Math.min(.6,Math.asin(Math.min(.95,Math.max(.05,(top-1+.7)/td))))}gr.add(o);s.oars.push(o)}}
  {const sy=top+(L>50?Hh*.7:0),fw=L*.26,pole=new THREE.Mesh(new THREE.CylinderGeometry(.4,.4,L*.3,5),mat(0x3a2410)),sf=mkFlag(f,fw,L*.17,s);pole.position.set(-L/2+1,sy+L*.15,0);gr.add(pole);sf.position.set(-L/2+1-fw/2,sy+L*.22,0);gr.add(sf)}
  s.crew=[];const pg=[personG(f[1]),personG(f[2])],add=(a,b,y,sc_,r)=>{const m=new THREE.Mesh(pg[s.crew.length%2],pmat);m.position.set(a,y,b);m.scale.set(1.2,sc_*1.2,1.2);gr.add(m);s.crew.push({m,r,k:R()})};
  if(Or){const n=nO;for(let i=0;i<n;i++)for(const sd of[-1,1])add(L*.33-i*L*.62/n,sd*Wd*.28,top,.75,1)}
@@ -772,7 +772,7 @@ function sync(s){if(s.sink>1){s.g.visible=false;return}const g=s.g;
  for(const a of s.sails){a.p.rotation.y=cl(wr(wa-s.a)*.45,-.9,.9);a.m.scale.y+=((s.lvl>=2&&s.hp>0?1:.15)-a.m.scale.y)*.05}
  s.oph=(s.oph||0)+Math.abs(s.v)*.09;const ph=s.oph,sw=Math.sin(ph);
  if(s.isP&&s.oars.length&&Math.abs(s.v)>.2){const c=Math.floor(ph/(2*PI));if(c!=s.oc){s.oc=c;SFX.oar()}}
- s.oars.forEach(o=>{const sd=o.userData.sd;o.rotation.set(-sd*(.12+.2*Math.max(0,Math.cos(ph))),sd*sw*.4,0)});
+ s.oars.forEach(o=>{const sd=o.userData.sd;o.rotation.set(-sd*(o.userData.ta+.1*Math.cos(ph)),sd*sw*.4,0)});
  for(const c of s.crew){if(c.r)c.m.rotation.z=-sw*.4;c.m.visible=c.k<.15+.85*Math.max(0,s.hp)/s.mx}
  for(const a of s.flags){const p=a.m.geometry.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,Math.sin(-p.getX(i)*.5+T*.2+s.sd)*(a.w/2-p.getX(i))*.1);p.needsUpdate=true}}
 const V=new THREE.Vector3(),fgeo=new THREE.PlaneGeometry(1,1).rotateX(-PI/2),FP=[];
@@ -849,7 +849,7 @@ function pvTick(){if(!pvS||$('m').style.display=='none')return;const w=pvc.clien
  const L=pvS.d[1],H=pvS.d[0]=='Sagitta'?L:L*.6,D=Math.max(L*pdist,H*1.9);if(pdrag===null)pyaw+=.006;pcam.position.set(Math.cos(pyaw)*Math.cos(ppit)*D,Math.sin(ppit)*D+L*.15,Math.sin(pyaw)*Math.cos(ppit)*D);pcam.lookAt(0,H*.35,0);
  const sw=Math.sin(T*.08);
  for(const a of pvS.flags){const p=a.m.geometry.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,Math.sin(-p.getX(i)*.5+T*.2)*(a.w/2-p.getX(i))*.1);p.needsUpdate=true}
- pvS.oars.forEach(o=>{const sd=o.userData.sd;o.rotation.set(-sd*(.12+.2*Math.max(0,Math.cos(T*.08))),sd*sw*.4,0)});
+ pvS.oars.forEach(o=>{const sd=o.userData.sd;o.rotation.set(-sd*(o.userData.ta+.1*Math.cos(T*.08)),sd*sw*.4,0)});
  for(const c of pvS.crew)if(c.r)c.m.rotation.z=-sw*.4;
  pren.render(psc,pcam)}
 
