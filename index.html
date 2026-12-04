@@ -130,7 +130,7 @@ h1.tt{display:block;text-align:center;margin:0 0 4px;font-size:22px;white-space:
 #lgm{display:none;position:fixed;top:94px;left:84px;z-index:7;padding:6px;background:radial-gradient(ellipse at 30% 20%,#f3e2b3,#e0c58a 70%,#c9a468);border:2px solid #6b4423;border-radius:10px;box-shadow:0 6px 16px #000a}
 #lgm button{display:block;width:100%;margin:3px 0;padding:8px 14px;font:14px Georgia;text-align:left;color:#3b2208;background:#f6ebc8;border:1px solid #6b4423;border-radius:8px}
 #lgm button.on{background:#d9bc7c;font-weight:bold}
-body.sp #lgb,body.sp #lgm{display:none!important}
+body.sp #lgb,body.sp #lgm,#lgb.lgx{display:none!important}
 #vp{display:none;position:fixed;z-index:9;width:46px;height:176px;padding:6px 0;box-sizing:border-box;flex-direction:column;align-items:center;background:radial-gradient(ellipse at 30% 20%,#f3e2b3,#e0c58a 70%,#c9a468);border:2px solid #6b4423;border-radius:14px;box-shadow:0 6px 16px #000a;touch-action:none;user-select:none;font:bold 20px Georgia;color:#3b2208}
 #vp>b{width:100%;text-align:center;line-height:22px;cursor:pointer}
 #vt{position:relative;flex:1;width:34px;touch-action:none}#vt:before{content:'';position:absolute;left:50%;top:4px;bottom:4px;width:6px;margin-left:-3px;border-radius:3px;background:#6b4423;box-shadow:inset 0 1px 3px #0008}
@@ -1103,7 +1103,10 @@ function init(){var m=document.getElementById('lgm'),b=document.getElementById('
  m.onclick=function(e){e.stopPropagation();var t=e.target.closest&&e.target.closest('button');if(!t)return;setLg(t.getAttribute('data-l'));m.style.display='none'};
  document.addEventListener('click',function(){m.style.display='none'});
  var cur=LG;b.textContent='🌐 '+cur.toUpperCase();var ms=m.querySelectorAll('button');for(var i=0;i<ms.length;i++)ms[i].classList.toggle('on',ms[i].getAttribute('data-l')==cur);
- if(LG!='it')retr();start()}
+ if(LG!='it')retr();start();
+ var OV=['prof','pv','brief'].map(function(i){return document.getElementById(i)}).filter(Boolean);
+ function vis(){var o=OV.some(function(e){return getComputedStyle(e).display!='none'});b.classList.toggle('lgx',o);if(o)m.style.display='none'}
+ var mo2=new MutationObserver(vis);OV.forEach(function(e){mo2.observe(e,{attributes:true,attributeFilter:['style','class']})});vis()}
 init();
 })();
 </script>
