@@ -131,6 +131,12 @@ h1.tt{display:block;text-align:center;margin:0 0 4px;font-size:22px;white-space:
 #lgm button{display:block;width:100%;margin:3px 0;padding:8px 14px;font:14px Georgia;text-align:left;color:#3b2208;background:#f6ebc8;border:1px solid #6b4423;border-radius:8px}
 #lgm button.on{background:#d9bc7c;font-weight:bold}
 body.sp #lgb,body.sp #lgm{display:none!important}
+#vp{display:none;position:fixed;z-index:9;width:46px;height:176px;padding:6px 0;box-sizing:border-box;flex-direction:column;align-items:center;background:radial-gradient(ellipse at 30% 20%,#f3e2b3,#e0c58a 70%,#c9a468);border:2px solid #6b4423;border-radius:14px;box-shadow:0 6px 16px #000a;touch-action:none;user-select:none;font:bold 20px Georgia;color:#3b2208}
+#vp>b{width:100%;text-align:center;line-height:22px;cursor:pointer}
+#vt{position:relative;flex:1;width:34px;touch-action:none}#vt:before{content:'';position:absolute;left:50%;top:4px;bottom:4px;width:6px;margin-left:-3px;border-radius:3px;background:#6b4423;box-shadow:inset 0 1px 3px #0008}
+#vf{position:absolute;left:50%;bottom:4px;width:6px;margin-left:-3px;border-radius:3px;background:#c8321e}
+#vn{position:absolute;left:50%;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff2b0,#d9a23a 60%,#8a5a14);border:2px solid #4a2e0a;box-shadow:0 2px 5px #000a}
+body.sp #vp{display:none!important}
 </style></head><body><canvas id="c"></canvas><canvas id="o"></canvas><canvas id="mm" width="150" height="150"></canvas><div id="h"></div><div class="sm wood" id="mt">🔊</div><div id="prof"><div id="pc"><h2>⚓ Profilo del capitano</h2><label>Nickname</label><input id="pn" maxlength="16" placeholder="Scrivi il tuo nome" autocomplete="off"><div id="pg"></div><div class="pbt"><button id="pexp">Copia codice</button><button id="pimp">Carica codice</button><button id="prst">Azzera</button><button id="pcl">Chiudi</button></div><textarea id="pbk" placeholder="Incolla qui il codice salvato"></textarea><span id="pmsg"></span></div></div><div id="obj"></div><div id="brief"><div id="bc"><h2 id="bt"></h2><div id="bm"></div><p id="bx"></p><p id="bg"></p><div id="bdf"></div><div class="pbt"><button id="bgo">⚔ Inizia battaglia</button><button id="bno">Indietro</button></div></div></div><div id="nvo"><div id="nvh"><span id="nvtt"></span><button id="nvx">✕ Chiudi</button></div><div id="nvs"><div id="nvt"></div></div></div><div class="sm wood" id="xq">✕</div><div id="qp"><div id="qc"><h3>Partita in corso</h3><button id="qk">▶ Continua</button><button id="qv">⏱ Velocità di gioco</button><div id="qs"><div id="qt"><i id="qn"></i></div><div id="qsl"><span>− meno</span><span id="qx">×1.0</span><span>più +</span></div></div><button id="qr">↻ Ricomincia battaglia</button><button id="qm">⌂ Torna al menu</button></div></div><div id="rt"></div><div id="bye"><div>⚓ Grazie per aver giocato!<br><small>Ora puoi chiudere la scheda o l'app.</small></div><button id="byb">Torna al gioco</button></div><div id="pv"><div id="pvc">
 <div id="pv1"><h2>🌐 Partita tra amici</h2><button id="pvh">🏠 Ospita partita</button><button id="pvj">🔑 Entra in partita</button><button id="pvb">Indietro</button></div>
 <div id="pv2" style="display:none"><h2>Entra in partita</h2><div>Scrivi il codice dato dall'amico</div><input id="pvi" maxlength="4" autocapitalize="characters" autocomplete="off"><button id="pvg">Entra</button><button id="pvb2">Indietro</button></div>
@@ -175,8 +181,8 @@ body.sp #lgb,body.sp #lgm{display:none!important}
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js" async></script><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script>
 const $=id=>document.getElementById(id),R=Math.random,PI=Math.PI,cl=(v,a,b)=>Math.max(a,Math.min(b,v));
 const wr=a=>{while(a>PI)a-=2*PI;while(a<-PI)a+=2*PI;return a};
-const SFX=(()=>{let ac=null,mg=null,nb=null,amb=null,on=true;try{on=localStorage.getItem('mute')!='1'}catch(e){}
- const init=()=>{if(ac){if(ac.state=='suspended')ac.resume();return}const C=window.AudioContext||window.webkitAudioContext;if(!C)return;ac=new C();const cp=ac.createDynamicsCompressor();mg=ac.createGain();mg.gain.value=on?.8:0;mg.connect(cp);cp.connect(ac.destination);
+const SFX=(()=>{let ac=null,mg=null,nb=null,amb=null,on=true,vol=1;try{on=localStorage.getItem('mute')!='1';const v=parseFloat(localStorage.getItem('navali_vol'));if(v>=0&&v<=1)vol=v}catch(e){}
+ const init=()=>{if(ac){if(ac.state=='suspended')ac.resume();return}const C=window.AudioContext||window.webkitAudioContext;if(!C)return;ac=new C();const cp=ac.createDynamicsCompressor();mg=ac.createGain();mg.gain.value=on?.8*vol:0;mg.connect(cp);cp.connect(ac.destination);
   const len=ac.sampleRate*2;nb=ac.createBuffer(1,len,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1};
  const out=(pan,vol)=>{const g=ac.createGain();g.gain.value=vol;if(ac.createStereoPanner){const p=ac.createStereoPanner();p.pan.value=pan;g.connect(p);p.connect(mg)}else g.connect(mg);return g};
  const noise=(t,dur,type,f0,f1,q,vol,dest,att)=>{const s=ac.createBufferSource();s.buffer=nb;s.loop=true;const f=ac.createBiquadFilter();f.type=type;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+dur);f.Q.value=q;const g=ac.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+(att||.01));g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(f);f.connect(g);g.connect(dest);s.start(t,Math.random());s.stop(t+dur+.05)};
@@ -222,7 +228,8 @@ const SFX=(()=>{let ac=null,mg=null,nb=null,amb=null,on=true;try{on=localStorage
   amb.wind.g.gain.setTargetAtTime(.02+.1*ws*(.6+.4*Math.sin(T*.011)),t,.4);amb.wind.fl.frequency.setTargetAtTime(450+450*ws,t,.5);
   if(R()<.004*(.4+vn))creak(0);if(pl.hp>0&&pl.hp<pl.mx*.35&&R()<.01)creak(1)};
  const crash=(x,y)=>{if(!ac||!on)return;const q=sp(x,y);if(q.vol<.03)return;const t=ac.currentTime,g=out(q.pan,Math.max(q.vol,.2)*.9);tone(t,.4,'triangle',120,40,.9,g,.003);noise(t,.5,'bandpass',1500,300,1,.8,g,.002);noise(t+.05,.4,'lowpass',400,80,.8,.5,g,.004)};
- const toggle=()=>{on=!on;if(mg)mg.gain.value=on?.8:0;try{localStorage.setItem('mute',on?'0':'1')}catch(e){}};
+ const setVol=v=>{vol=Math.max(0,Math.min(1,v));if(vol>0&&!on){on=true;try{localStorage.setItem('mute','0')}catch(e){}}if(mg)mg.gain.value=on?.8*vol:0;try{localStorage.setItem('navali_vol',vol)}catch(e){}};
+ const toggle=()=>{on=!on;if(mg)mg.gain.value=on?.8*vol:0;try{localStorage.setItem('mute',on?'0':'1')}catch(e){}};
  let mus=null,mt=null,mOn=0,menuOn=0,mi=0,mnext=0;
  const MEL=[[[62,2],[65,1],[69,2],[67,1]],[[65,2],[64,1],[62,2],[64,1]],[[65,2],[67,1],[69,2],[72,1]],[[71,3],[69,3]],[[69,2],[67,1],[65,2],[64,1]],[[62,2],[64,1],[65,2],[67,1]],[[69,2],[67,1],[65,2],[64,1]],[[62,6]],
   [[69,2],[69,1],[72,2],[74,1]],[[72,2],[71,1],[69,2],[67,1]],[[69,2],[71,1],[72,2],[71,1]],[[69,3],[67,3]],[[65,2],[67,1],[69,2],[71,1]],[[72,2],[71,1],[69,2],[67,1]],[[65,2],[64,1],[62,2],[64,1]],[[62,6]]];
@@ -235,7 +242,7 @@ const SFX=(()=>{let ac=null,mg=null,nb=null,amb=null,on=true;try{on=localStorage
  const mstart=()=>{if(!ac||mOn||!menuOn)return;if(!mus){mus=ac.createGain();mus.gain.value=0;const dl=ac.createDelay(),fb=ac.createGain(),wg=ac.createGain();dl.delayTime.value=.3;fb.gain.value=.3;wg.gain.value=.35;mus.connect(mg);mus.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wg);wg.connect(mg)}mus.gain.cancelScheduledValues(ac.currentTime);mus.gain.setTargetAtTime(.32,ac.currentTime,.4);mOn=1;mnext=ac.currentTime+.15;msched();mt=setInterval(msched,500)};
  const mstop=()=>{if(!mOn)return;mOn=0;clearInterval(mt);if(mus){const m=mus;mus=null;m.gain.cancelScheduledValues(ac.currentTime);m.gain.setTargetAtTime(0,ac.currentTime,.15);setTimeout(()=>m.disconnect(),700)}};
  const menu=v=>{menuOn=v?1:0;if(v)mstart();else mstop()};
- const API={init:()=>{init();mstart()},crash,sail,fire,hit,splash,sink,horn,tick,click,end,oar,creak,amb:ambStart,stop,tickAmb,toggle,isOn:()=>on,menu};
+ const API={init:()=>{init();mstart()},crash,sail,fire,hit,splash,sink,horn,tick,click,end,oar,creak,amb:ambStart,stop,tickAmb,toggle,setVol,getVol:()=>vol,isOn:()=>on&&vol>0,menu};
  for(const k of['crash','sail','fire','hit','splash','sink','horn','oar','creak','tickAmb','end']){const f=API[k];API[k]=(...a)=>{if(DEMO||QUIET)return;return f(...a)}}
  return API})();
 const SP=[["Retro",-.21],["Ferma",0],["Avanti lento",.28],["Mezza vela",.49],["Tutta vela",.7]];
@@ -764,7 +771,7 @@ onkeydown=e=>{const q=e.key.length>1?e.key:e.key.toLowerCase();k[q]=1;if(!pl||ov
  if(q=='w'||q=='ArrowUp')spd(1);if(q=='s'||q=='ArrowDown')spd(-1);if(q=='q')pfire(-1);if(q=='e')pfire(1);if(q=='r')cy=0;if(q=='m'){SFX.toggle();$('mt').textContent=SFX.isOn()?'🔊':'🔇'}if(q=='+'||q=='=')zm=cl(zm-.3,0,3);if(q=='-')zm=cl(zm+.3,0,3)};
 onkeyup=e=>{k[e.key.length>1?e.key:e.key.toLowerCase()]=0};
 function bt(id,dn,up){const e=$(id);e.onpointerdown=ev=>{ev.preventDefault();SFX.init();dn()};if(up)e.onpointerup=e.onpointerleave=e.onpointercancel=up}
-bt('sp',()=>spd(1));bt('sq',()=>spd(-1));bt('fl',()=>pl&&pfire(-1));bt('fr',()=>pl&&pfire(1));bt('bcam',()=>cy=0);bt('al',()=>{AIM=-1},()=>{AIM=0});bt('ar',()=>{AIM=1},()=>{AIM=0});bt('mt',()=>{SFX.toggle();$('mt').textContent=SFX.isOn()?'🔊':'🔇'});bt('zp',()=>zm=cl(zm-.3,0,3));bt('zo',()=>zm=cl(zm+.3,0,3));onwheel=e=>{zm=cl(zm+e.deltaY*.001,0,3)};
+bt('sp',()=>spd(1));bt('sq',()=>spd(-1));bt('fl',()=>pl&&pfire(-1));bt('fr',()=>pl&&pfire(1));bt('bcam',()=>cy=0);bt('al',()=>{AIM=-1},()=>{AIM=0});bt('ar',()=>{AIM=1},()=>{AIM=0});bt('mt',()=>volOpen($('mt')));bt('zp',()=>zm=cl(zm-.3,0,3));bt('zo',()=>zm=cl(zm+.3,0,3));onwheel=e=>{zm=cl(zm+e.deltaY*.001,0,3)};
 document.querySelectorAll('#tg div').forEach(e=>e.onpointerdown=ev=>{ev.preventDefault();if(pl&&!over)setLvl(+e.dataset.l)});
 const wh=$('wh'),whz=$('whz'),wset=ev=>{const r=wh.getBoundingClientRect(),x=ev.clientX-(r.left+r.width/2);k.tl=x<-8;k.tr=x>8};
 whz.onpointerdown=ev=>{ev.preventDefault();ev.stopPropagation();whz.setPointerCapture(ev.pointerId);wset(ev)};whz.onpointermove=ev=>{if(ev.buttons||ev.pressure)wset(ev)};whz.onpointerup=whz.onpointercancel=()=>{k.tl=k.tr=false};
@@ -902,7 +909,7 @@ $('inst').onclick=async e=>{e.stopPropagation();SFX.init();SFX.click();if(dip){d
 var k=ios?0:an?1:sf?2:3;h.innerHTML=IHT(k,ios?'<b>iPhone / iPad</b> (apri da <b>Safari</b>): tocca <b>Condividi ⬆</b> in basso, poi <b>«Aggiungi alla schermata Home»</b>.':an?'<b>Android</b> (da <b>Chrome</b>): tocca il menu <b>⋮</b> in alto a destra, poi <b>«Installa app»</b> (o «Aggiungi a schermata Home»).':sf?'<b>Mac / Safari</b>: menu <b>File → Aggiungi al Dock</b>.':'<b>PC</b> (Chrome o Edge): clicca l\'icona <b>Installa ⊕</b> a destra nella barra dell\'indirizzo, oppure menu <b>⋮ → Installa app</b>.')}};
 if('serviceWorker' in navigator&&location.protocol.indexOf('http')==0)navigator.serviceWorker.register('sw.js').catch(()=>{});
 $('mt').textContent=SFX.isOn()?'🔊':'🔇';
-function mmU(){$('mmu').textContent=SFX.isOn()?'🎵':'🔇'}mmU();$('mmu').onclick=e=>{e.stopPropagation();SFX.init();SFX.toggle();mmU();$('mt').textContent=SFX.isOn()?'🔊':'🔇'};
+function mmU(){$('mmu').textContent=SFX.isOn()?'🎵':'🔇'}mmU();$('mmu').onclick=e=>{e.stopPropagation();SFX.init();volOpen($('mmu'))};
 addEventListener('pointerdown',()=>SFX.init(),{once:true});
 $('pfb').onclick=e=>{e.stopPropagation();SFX.init();SFX.click();pfShow()};
 $('pcl').onclick=()=>{$('prof').style.display='none'};
@@ -1021,6 +1028,23 @@ $('qv').onclick=e=>{e.stopPropagation();const q=$('qs');q.style.display=q.style.
 $('xq').addEventListener('click',()=>{$('qv').style.display=NR?'none':'';$('qs').style.display='none';show()});show()})();
 PVR=1;setPreview(F[fs.value],F[fs.value][5][ss.value]);
 loop();
+</script>
+<script>
+(function(){var p=document.createElement('div');p.id='vp';p.innerHTML='<b id="vpl">+</b><div id="vt"><div id="vf"></div><div id="vn"></div></div><b id="vmi">\u2212</b>';document.body.appendChild(p);
+var t=document.getElementById('vt'),n=document.getElementById('vn'),f=document.getElementById('vf'),cur=null,dr=0;
+function icons(){var o=SFX.isOn()?'\uD83D\uDD0A':'\uD83D\uDD07';document.getElementById('mt').textContent=o;document.getElementById('mmu').textContent=SFX.isOn()?'\uD83C\uDFB5':'\uD83D\uDD07'}
+function show(){var v=SFX.getVol(),h=t.clientHeight-8;n.style.top=(4+(1-v)*h)+'px';f.style.height=(v*h)+'px';icons()}
+function setV(v){SFX.init();SFX.setVol(Math.round(v*20)/20);show()}
+function fromY(e){var r=t.getBoundingClientRect(),h=r.height-8;setV(1-(e.clientY-r.top-4)/h)}
+window.volOpen=function(b){if(p.style.display=='flex'&&cur==b){p.style.display='none';return}cur=b;var r=b.getBoundingClientRect();p.style.display='flex';
+ p.style.left=Math.min(innerWidth-54,r.right+8)+'px';p.style.top=Math.max(48,Math.min(innerHeight-p.offsetHeight-4,r.top-p.offsetHeight/2+r.height/2))+'px';show()};
+t.addEventListener('pointerdown',function(e){dr=1;try{t.setPointerCapture(e.pointerId)}catch(_){}fromY(e);e.preventDefault()});
+t.addEventListener('pointermove',function(e){if(dr)fromY(e)});['pointerup','pointercancel'].forEach(function(v){t.addEventListener(v,function(){dr=0})});
+document.getElementById('vpl').onpointerdown=function(e){e.preventDefault();e.stopPropagation();setV(SFX.getVol()+.1)};
+document.getElementById('vmi').onpointerdown=function(e){e.preventDefault();e.stopPropagation();setV(SFX.getVol()-.1)};
+['pointerdown','touchstart','mousedown','click'].forEach(function(v){p.addEventListener(v,function(e){e.stopPropagation()})});
+document.addEventListener('pointerdown',function(e){if(p.style.display=='flex'&&!p.contains(e.target)&&e.target!==cur)p.style.display='none'},true);
+icons();})();
 </script>
 <script>
 (function(){
